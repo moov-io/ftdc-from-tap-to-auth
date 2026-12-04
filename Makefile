@@ -1,3 +1,7 @@
+# JAVA_HOME is used by the card personalizer. Set your own path if you do not use macOS Homebrew.
+# Linux example: make card-personalizer JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
+JAVA_HOME ?= /opt/homebrew/opt/openjdk@11
+
 build:
 	mkdir -p bin
 	go build -o bin/issuer -v ./cmd/issuer
@@ -16,7 +20,7 @@ issuer:
 
 .PHONY: card-personalizer
 card-personalizer:
-	JAVA_HOME=/opt/homebrew/opt/openjdk@11 go run ./cmd/cardpersonalizer
+	JAVA_HOME=$(JAVA_HOME) go run ./cmd/cardpersonalizer
 	# go run cmd/cardpersonalizer/main.go
 
 .PHONY: printer
@@ -50,7 +54,7 @@ presenter-card-personalizer:
 	@echo "Starting ngrok and issuer..."
 	@trap 'kill 0' INT; \
 	ngrok http --domain=ftdc-card-maker.ngrok.io --log=stdout 2>&1 7070 2>&1 & \
-	JAVA_HOME=/opt/homebrew/opt/openjdk@11 go run cmd/cardpersonalizer/main.go 2>&1 & \
+	JAVA_HOME=$(JAVA_HOME) go run cmd/cardpersonalizer/main.go 2>&1 & \
 	wait
 
 .PHONY: presenter-printer

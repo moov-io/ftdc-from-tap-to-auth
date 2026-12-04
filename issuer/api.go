@@ -3,6 +3,7 @@ package issuer
 import (
 	"encoding/json"
 	"errors"
+	"io"
 	"log/slog"
 	"net/http"
 	"strconv"
@@ -91,14 +92,16 @@ func (a *API) issueCard(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
+	// The body is optional. When it is present, the card keeps the expiry and
+	// CVV from the body. The flash card feature also needs a valid body.
 	cardRequest := models.CardRequest{}
+	err = json.NewDecoder(r.Body).Decode(&cardRequest)
+	if err != nil && !errors.Is(err, io.EOF) {
+		a.logger.Error("failed to decode card request", slog.Any("error", err))
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
 	if shouldFlash {
-		err := json.NewDecoder(r.Body).Decode(&cardRequest)
-		if err != nil {
-			a.logger.Error("failed to decode card request", slog.Any("error", err))
-			http.Error(w, err.Error(), http.StatusBadRequest)
-			return
-		}
 		if err := cardRequest.Validate(); err != nil {
 			a.logger.Error("invalid card request", slog.Any("error", err))
 			http.Error(w, err.Error(), http.StatusBadRequest)
@@ -108,6 +111,11 @@ func (a *API) issueCard(w http.ResponseWriter, r *http.Request) {
 
 	card, err := a.issuer.IssueCard(accountID, cardRequest, shouldFlash)
 	if err != nil {
+		if errors.Is(err, ErrNotFound) {
+			http.Error(w, err.Error(), http.StatusNotFound)
+			return
+		}
+
 		a.logger.Error("failed to issue card", slog.Any("error", err))
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return

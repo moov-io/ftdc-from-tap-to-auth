@@ -14,6 +14,11 @@
 
 Connect card reader and then put your card on the reader.
 
+This step is for the presenter, or for anyone who uses the same card reader and the same card keys. The command below has the reader name and the card keys of the workshop cards. Change them for your own cards and reader. Use your own `java` path:
+
+- macOS (Homebrew): `/opt/homebrew/opt/openjdk@11/bin/java`
+- Debian/Ubuntu: `/usr/lib/jvm/java-11-openjdk-amd64/bin/java`
+
 Now, we want to delete the existing applet on the card to free up space for our new applet. Use the following command to delete the applet:
 
 ```bash
