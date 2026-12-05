@@ -1,9 +1,11 @@
+# Replace with the ID of a merchant you created in your acquirer.
 merchant_id: "ac92d523-7ec3-4353-b504-66b19073be4d"
 acquirer_url: "http://127.0.0.1:8080"
-# for presenter
+# For presenter (event only):
 # acquirer_url: "https://ftdc-acquirer.ngrok.io"
 default_amount: 0
 kernel: ftdc # ftdc or universal
-printer_url: https://ftdc-printer.ngrok.io
-# for local testing, you can use:
-# printer_url: http://127.0.0.1:8085
+# Local receipt printer. Start it with `go run ./cmd/printer`.
+printer_url: http://127.0.0.1:8085
+# For presenter (event only):
+# printer_url: https://ftdc-printer.ngrok.io

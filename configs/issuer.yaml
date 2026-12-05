@@ -1,4 +1,6 @@
 http_addr: localhost:9090
 iso8583_addr: localhost:8583
-# card_personalizer_url: http://localhost:7070
-card_personalizer_url: https://ftdc-card-maker.ngrok.io
+# Local card personalizer. Only used when you issue a card with ?flashCard=true.
+card_personalizer_url: http://localhost:7070
+# For the workshop (event only, the endpoint is not online after the event):
+# card_personalizer_url: https://ftdc-card-maker.ngrok.io

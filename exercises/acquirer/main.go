@@ -144,7 +144,7 @@ func main() {
 		ProcessingDateTime:    time.Now().UTC().Format(time.RFC3339),
 		CurrencyCode:          "840",
 		CardVerificationValue: "1234",
-		ExpirationDate:        "2509",
+		ExpirationDate:        "0935",
 		AcceptorInfo: &AcceptorInfo{
 			// TODO: populate MerchantName field
 			MCC:         "1234",
@@ -161,6 +161,10 @@ func main() {
 	}
 
 	packed, err := msg.Pack()
+	if err != nil {
+		fmt.Printf("Error packing message: %v\n", err)
+		return
+	}
 
 	// Step 4. Inspect the packed message
 	// TODO: see the packed message
