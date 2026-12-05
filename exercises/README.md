@@ -10,7 +10,7 @@ Files in `exercises/acquirer`:
 - `templates.md` - code you can copy for each `TODO`.
 - `main.tgo` - the **solution**. It is not compiled (the `.tgo` extension). Try the exercise first. To run the solution, copy it over `main.go`.
 
-The spec for the messages is in [docs/iso8583-spec.md](../docs/iso8583-spec.md).
+The spec for the messages is in [docs/iso8583-spec.md](../docs/iso8583-spec.md). A PDF copy is in [docs/iso8583-spec.pdf](../docs/iso8583-spec.pdf). The PDF still shows the expiry date as YYMM. The markdown and the code use MMYY.
 
 ### Steps
 

@@ -2,6 +2,8 @@
 
 This specification defines a simplified ISO 8583 message format for educational and demonstration purposes at [Fintech DevCon](https://fintechdevcon.io).
 
+A PDF copy is in [iso8583-spec.pdf](./iso8583-spec.pdf). The PDF still shows the expiry date as YYMM. This document and the code use MMYY.
+
 ## Encoding Notes
 
 - **ASCII**: Standard ASCII character encoding for all alphanumeric and special characters
