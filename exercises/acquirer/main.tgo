@@ -1,3 +1,6 @@
+// This file is the solution for the acquirer exercise.
+// Try the exercise in main.go first. To run this file, copy it over main.go.
+
 package main
 
 import (
@@ -161,12 +164,12 @@ func main() {
 	// 4. Create an instance of AuthorizationRequest and marshal it into an ISO 8583 message
 	authRequest := AuthorizationRequest{
 		MTI:                   "0100",
-		PAN:                   "7969689829560386",
-		Amount:                199, // $1.99
+		PAN:                   "7969689829560386", // replace with the PAN of your own card
+		Amount:                199,                // $1.99
 		ProcessingDateTime:    time.Now().UTC().Format(time.RFC3339),
 		CurrencyCode:          "840",
 		CardVerificationValue: "1234",
-		ExpirationDate:        "2509",
+		ExpirationDate:        "0935",
 		AcceptorInfo: &AcceptorInfo{
 			MerchantName: "Fintech DevCon Demo",
 			MCC:          "1234",
@@ -178,7 +181,6 @@ func main() {
 
 	// 5. Create a new ISO 8583 message using the specification
 	// 6. Marshal and pack the message
-
 
 	err := msg.Marshal(authRequest)
 	if err != nil {

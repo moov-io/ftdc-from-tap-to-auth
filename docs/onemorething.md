@@ -1,6 +1,6 @@
 # One More Thing
 
-## Participan Name Field Specification
+## Participant Name Field Specification
 
 Field: 25 - Participant Name
 

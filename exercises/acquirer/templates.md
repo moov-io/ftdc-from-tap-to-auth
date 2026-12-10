@@ -152,7 +152,7 @@ type AuthorizationResponse struct {
 		ProcessingDateTime:    time.Now().UTC().Format(time.RFC3339),
 		CurrencyCode:          "840",
 		CardVerificationValue: "1234",
-		ExpirationDate:        "2509",
+		ExpirationDate:        "0935",
 		AcceptorInfo: &AcceptorInfo{
 			MerchantName: "Fintech DevCon Demo",
 			MCC:          "1234",

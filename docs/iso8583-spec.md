@@ -2,6 +2,8 @@
 
 This specification defines a simplified ISO 8583 message format for educational and demonstration purposes at [Fintech DevCon](https://fintechdevcon.io).
 
+A PDF copy is in [iso8583-spec.pdf](./iso8583-spec.pdf). The PDF still shows the expiry date as YYMM. This document and the code use MMYY.
+
 ## Encoding Notes
 
 - **ASCII**: Standard ASCII character encoding for all alphanumeric and special characters
@@ -31,12 +33,22 @@ This specification defines a simplified ISO 8583 message format for educational 
 | 11 | Systems Trace Audit Number (STAN) | Req / Res | ANS | 6 | Trace number |
 | 55 | Chip Data | Req | B | 999 | EMV chip data |
 
-### 0110 - Authorization Response
-
 **Legend:**
 - Req = Request, Resp = Response
 - ANS = Alphanumeric and Special, N = Numeric, B = Binary, COMP = Composite
 - VAR = Variable length
+
+### 0110 - Authorization Response
+
+The response has these fields (see the table above):
+
+| Field | Element Name | Description |
+|-------|--------------|-------------|
+| 0 | Message Type Indicator | Fixed: "0110" |
+| 1 | Bitmap | Presence indicator |
+| 5 | Approval Code | Authorization result |
+| 6 | Authorization Code | Issuer auth code |
+| 11 | Systems Trace Audit Number (STAN) | Same value as in the request |
 
 ## Data Elements
 
@@ -110,7 +122,7 @@ This specification defines a simplified ISO 8583 message format for educational 
 - **Type**: String
 - **Length**: 4 characters (fixed)
 - **Encoding**: ASCII
-- **Description**: Card expiration date, formatted as YYMM (e.g., 2401 for January 2024)
+- **Description**: Card expiration date, formatted as MMYY (e.g., 0124 for January 2024)
 
 ### Field 10 - Acceptor Information
 - **Type**: Composite
